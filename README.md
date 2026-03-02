@@ -16,6 +16,21 @@ through the q runtime.
 
 ---
 
+## Attentions:
+
+### Epoch semantics (important)
+kdb+/q `timestamp` values are **nanoseconds since 2000-01-01T00:00:00Z** (q epoch), not Unix epoch (1970-01-01).
+
+This project now follows that rule consistently:
+- C++ API (`QType::TimestampNs`, `QFORMAT_QIPC_COL_TSNS`) encodes `std::chrono::system_clock::time_point` as q-epoch ns.
+- C API supports both explicit timestamp encodings:
+    - `QFORMAT_QIPC_C_TS_Q_NS`: input is already q-epoch ns.
+    - `QFORMAT_QIPC_C_TS_UNIX_NS`: input is Unix ns and will be converted to q-epoch ns.
+
+Shared conversion helpers live in `qformat::time` (`include/qformat/time.hpp`).
+
+---
+
 ## Current Features
 
 1. Encode q tables from C++ structs
@@ -42,3 +57,11 @@ static inline const std::array<qbin::ColumnSpec<BasicQuoteRow>, 4> BASICQOT_COLS
 
 std::vector<std::uint8_t> bytes =
   qbin::encode_table_ipc(rows, BASICQOT_COLS);
+```
+
+## Build
+
+```bash
+cmake -S . -B build
+cmake --build build
+```

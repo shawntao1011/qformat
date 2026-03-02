@@ -64,7 +64,7 @@ inline std::vector<std::uint8_t> encode_table(std::span<const Row> rows,
             case QType::TimestampNs: {
                 emit_typed_list_hdr(b.buf, KP_TS, n);
                 const auto m = c.ts_member();
-                for (auto& r : rows) put_i64_le(b.buf, to_unix_ns(r.*m));
+                for (auto& r : rows) put_i64_le(b.buf, to_q_timestamp_ns(r.*m));
                 break;
             }
             case QType::Float64: {

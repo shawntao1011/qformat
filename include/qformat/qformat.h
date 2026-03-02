@@ -9,11 +9,11 @@ extern "C" {
 // C ABI for qipc encoding (for POD/C structs).
 
 typedef enum qformat_qipc_ctype {
-    QFORMAT_QIPC_C_SYM       = 1, // field is `const char*`
-    QFORMAT_QIPC_C_TS_NS     = 2, // field is `int64_t` unix ns
-    QFORMAT_QIPC_C_F64       = 3, // field is `double`
-    QFORMAT_QIPC_C_I64       = 4, // field is `int64_t`
-    QFORMAT_QIPC_C_I32       = 5  // field is `int32_t`
+    QFORMAT_QIPC_C_SYM          = 1, // field is `const char*`
+    QFORMAT_QIPC_C_TS_Q_NS      = 2, // field is `int64_t` q timestamp ns (since 2000-01-01)
+    QFORMAT_QIPC_C_F64          = 3, // field is `double`
+    QFORMAT_QIPC_C_I64          = 4, // field is `int64_t`
+    QFORMAT_QIPC_C_I32          = 5,  // field is `int32_t`
 } qformat_qipc_ctype_t;
 
 typedef struct qformat_qipc_colspec_c {

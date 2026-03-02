@@ -6,6 +6,7 @@
 #include <chrono>
 
 #include "qformat/types.hpp"
+#include "qformat/time.hpp"
 
 namespace qformat::qipc {
 
@@ -60,10 +61,9 @@ inline void put_cstr(std::vector<std::uint8_t>& b, std::string_view s) {
     put_u8(b, 0); // NUL
 }
 
-// IPC uses unix-epoch nanoseconds for timestamp atoms/lists
-inline std::int64_t to_unix_ns(std::chrono::system_clock::time_point tp) {
-    using namespace std::chrono;
-    return duration_cast<nanoseconds>(tp.time_since_epoch()).count();
+    // q IPC timestamp payload uses q epoch (2000-01-01) nanoseconds.
+inline std::int64_t to_q_timestamp_ns(std::chrono::system_clock::time_point tp) {
+    return ::qformat::time::q_timestamp_ns(tp);
 }
 
 // -----------------------------

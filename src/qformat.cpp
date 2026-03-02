@@ -1,5 +1,6 @@
 #include "qformat/qformat.h"
 #include "qformat/writer.hpp"
+#include "qformat/time.hpp"
 
 #include <vector>
 #include <string_view>
@@ -62,12 +63,12 @@ int qformat_qipc_encode_table_c(
                 }
                 break;
             }
-            case QFORMAT_QIPC_C_TS_NS: {
+            case QFORMAT_QIPC_C_TS_Q_NS: {
                 emit_typed_list_hdr(b.buf, KP_TS, nrows);
                 for (uint32_t r = 0; r < nrows; ++r) {
                     const void* row = static_cast<const std::uint8_t*>(rows) + (std::size_t)r * row_size;
-                    const std::int64_t v = *reinterpret_cast<const std::int64_t*>(field_ptr(row, c.offset));
-                    put_i64_le(b.buf, v);
+                    const std::int64_t q_ns = *reinterpret_cast<const std::int64_t*>(field_ptr(row, c.offset));
+                    put_i64_le(b.buf, q_ns);
                 }
                 break;
             }
