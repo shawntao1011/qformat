@@ -4,8 +4,8 @@
 #include <vector>
 #include <string_view>
 
-#include "qformat/writer.hpp"
-#include "qformat/reflect.hpp"
+#include "qformat/qipc/builder.hpp"
+#include "qformat/qipc/reflect.hpp"
 
 namespace qformat::qipc {
 

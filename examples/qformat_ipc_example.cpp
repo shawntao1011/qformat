@@ -1,12 +1,12 @@
 // Example: BasicQot -> q IPC table bytes -> hex string (0x...)
-// Build: g++ -O2 -std=c++20 basicqot_example.cpp -I../include -L../build -lkafkax_qipc
+// Build: g++ -O2 -std=c++20 qformat_ipc_example.cpp -I../include -L../build -lqformat
 #include <array>
 #include <vector>
 #include <chrono>
 #include <iostream>
 
-#include "qformat/encode.hpp"   // C++ API
-#include "qformat/reflect.hpp"
+#include "../include/qformat/qipc/encode.hpp"
+#include "../include/qformat/qipc/reflect.hpp"
 
 static std::string to_hex_0x(const std::vector<std::uint8_t>& bytes) {
   static constexpr char kHex[] = "0123456789abcdef";

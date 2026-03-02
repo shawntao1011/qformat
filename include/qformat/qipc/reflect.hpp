@@ -4,7 +4,7 @@
 #include <chrono>
 #include <cstdint>
 
-#include "qformat/types.hpp"
+#include "qformat/qipc/types.hpp"
 
 namespace qformat::qipc {
 

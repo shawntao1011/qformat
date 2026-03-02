@@ -5,8 +5,8 @@
 #include <vector>
 #include <chrono>
 
-#include "qformat/types.hpp"
-#include "qformat/time.hpp"
+#include "types.hpp"
+#include "qformat/time/time.hpp"
 
 namespace qformat::qipc {
 
@@ -127,4 +127,4 @@ struct Builder {
     }
 };
 
-} // namespace kafkax::qipc
+} // namespace qformat::qipc

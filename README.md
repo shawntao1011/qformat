@@ -25,7 +25,6 @@ This project now follows that rule consistently:
 - C++ API (`QType::TimestampNs`, `QFORMAT_QIPC_COL_TSNS`) encodes `std::chrono::system_clock::time_point` as q-epoch ns.
 - C API supports both explicit timestamp encodings:
     - `QFORMAT_QIPC_C_TS_Q_NS`: input is already q-epoch ns.
-    - `QFORMAT_QIPC_C_TS_UNIX_NS`: input is Unix ns and will be converted to q-epoch ns.
 
 Shared conversion helpers live in `qformat::time` (`include/qformat/time.hpp`).
 
@@ -56,7 +55,7 @@ static inline const std::array<qbin::ColumnSpec<BasicQuoteRow>, 4> BASICQOT_COLS
 }};
 
 std::vector<std::uint8_t> bytes =
-  qbin::encode_table_ipc(rows, BASICQOT_COLS);
+  qformat::qipc::encode_table(rows, BASICQOT_COLS);
 ```
 
 ## Build
