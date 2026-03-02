@@ -1,0 +1,3 @@
+add_executable(qformat_ipc_demo qformat_ipc_example.cpp)
+target_include_directories(qformat_ipc_demo PRIVATE ${CMAKE_SOURCE_DIR}/include)
+target_link_libraries(qformat_ipc_demo PRIVATE qformat)
